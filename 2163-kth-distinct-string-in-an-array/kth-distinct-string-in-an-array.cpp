@@ -1,24 +1,21 @@
 class Solution {
 public:
     string kthDistinct(vector<string>& arr, int k) {
-        int count = 0;
-        string ans;
-        bool flag = true;
+        unordered_map<string,int> map;
         for(int i=0;i<arr.size();i++){
-            flag = true;
-            for(int j=0;j<arr.size();j++){
-                if(i==j) continue;
-                if(arr[i]==arr[j]){
-                    flag = false;
-                    break;
+            map[arr[i]]++;
+        }
+        string ans;
+        for(int i=0;i<arr.size();i++){
+            if(map.find(arr[i])!=map.end()){
+                if(map[arr[i]]==1){
+                    k--;
+                    ans = arr[i];
+                    if(k==0) break;
                 }
             }
-            if(flag==true){
-               count++;
-               ans=arr[i];
-               if(count==k) return ans;
-            }
         }
+        if(k==0) return ans;
         return "";
     }
 };
